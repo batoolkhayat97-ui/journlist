@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+@import "tailwindcss";
+@source "../features/auth";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-surface: #fbf9f6;
+  --color-panel: #fff;
+  --color-surface-low: #f5f3f0;
+  --color-surface-mid: #efeeeb;
+  --color-surface-high: #eae8e5;
+  --color-surface-highest: #e4e2df;
+  --color-ink: #1b1c1a;
+  --color-inverse-surface: #30312f;
+  --color-field-placeholder: #cbc3d7;
+  --color-muted: #494454;
+  --color-primary: #6b38d4;
+  --color-primary-light: #8455ef;
+  --color-lavender: #e9ddff;
+  --color-violet-ink: #5516be;
+  --color-secondary: #3f665c;
+  --color-mint: #bee8dc;
+  --color-mint-ink: #274e45;
+  --color-error: #ba1a1a;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-detail: 13px;
+  --text-detail--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-caps: 11px;
+  --text-caps--line-height: 16px;
+  --text-code: 12px;
+  --text-code--line-height: 18px;
+  --shadow-shell: 0 1px 8px rgb(0 0 0 / 4%);
+  --shadow-card: 0 4px 24px -4px rgb(30 30 46 / 4%);
+  --shadow-registration: 0 4px 28px -4px rgb(30 30 46 / 6%), 0 1px 3px rgb(30 30 46 / 3%);
+  --shadow-inverse-action: 0 8px 20px -4px rgb(30 30 46 / 18%);
+  --shadow-action: 0 4px 16px -2px rgb(107 56 212 / 30%);
+  --breakpoint-wide: 72rem;
+}
+
+@layer base {
+  body { @apply bg-surface font-sans text-body text-ink; }
+  html:has(dialog[data-lock-scroll][open]) { overflow: hidden; }
+  button:enabled { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+}
+
+.material-symbols-outlined {
+  font-size: inherit;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24;
+}
+
+@layer components {
+  .article-prose { @apply text-base leading-relaxed wrap-anywhere; }
+  .article-prose[contenteditable] { @apply min-h-88 rounded-lg p-3 focus:outline-none; }
+  .article-prose p { @apply mb-4; }
+  .article-prose h2 { @apply mt-6 mb-3 text-2xl font-bold tracking-tight; }
+  .article-prose h3 { @apply mt-5 mb-2 text-xl font-bold; }
+  .article-prose ul { @apply my-4 list-disc ps-6; }
+  .article-prose li > p { @apply mb-1; }
+  .article-prose blockquote { @apply my-4 border-s-4 border-mint ps-4 text-muted italic; }
+}
